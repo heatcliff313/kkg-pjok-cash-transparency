@@ -191,6 +191,10 @@ begin
     raise exception 'Akses ditolak. Login Admin diperlukan.';
   end if;
 
+  if p_year < 1900 or p_year > 9999 then
+    raise exception 'Tahun tidak valid.';
+  end if;
+
   if p_month < 1 or p_month > 12 then
     raise exception 'Bulan tidak valid.';
   end if;
@@ -263,7 +267,7 @@ begin
     'Iuran Kas ' || month_name || ' ' || p_year || ' - ' || member_name,
     'Iuran bulanan anggota KKG PJOK',
     fee_amount,
-    current_date,
+    make_date(p_year, p_month, 1),
     auth.uid()
   )
   returning id into new_transaction_id;
